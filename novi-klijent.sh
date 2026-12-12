@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pravi child temu za novog klijenta iz šablona.
 # Upotreba: ./novi-klijent.sh slug "Naziv radnje" [putanja/do/wp-content/themes]
-# Primer:   ./novi-klijent.sh pekara-zrno "Pekara Zrno" "/c/Users/Petar/Local Sites/pekara-zrno/app/public/wp-content/themes"
+# Primer:   ./novi-klijent.sh pekara-zrno "Pekara Zrno" "$HOME/Local Sites/pekara-zrno/app/public/wp-content/themes"
 set -e
 SLUG="$1"; NAZIV="$2"; THEMES="$3"
 [ -z "$SLUG" ] || [ -z "$NAZIV" ] && { echo 'Upotreba: ./novi-klijent.sh slug "Naziv radnje" [themes-folder]'; exit 1; }

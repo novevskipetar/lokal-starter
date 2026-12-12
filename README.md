@@ -39,7 +39,7 @@ Popravka u `lokal/` važi za sve klijente odjednom: kopiraš novu `lokal/` fasci
 1. U Local-u napravi novi sajt i instaliraj WooCommerce, SureForms i SureCookie.
 2. Napravi child temu i kopiraj je na sajt:
    ```bash
-   ./novi-klijent.sh pekara-zrno "Pekara Zrno" "/c/Users/Petar/Local Sites/pekara-zrno/app/public/wp-content/themes"
+   ./novi-klijent.sh pekara-zrno "Pekara Zrno" "$HOME/Local Sites/pekara-zrno/app/public/wp-content/themes"
    ```
 3. U WordPress-u aktiviraj temu **Pekara Zrno** (Izgled → Teme).
 4. U `site-config.php` podesi boje, fontove (sa ćirilicom), kontakt i tip radnje za schema.org.
