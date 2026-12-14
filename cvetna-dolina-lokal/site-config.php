@@ -17,7 +17,7 @@ return array(
 		'onbtn'      => array( '#fbf7f2', '#1f3a2c' ),
 		'hero_mark'  => '#f0a8b4',
 	),
-	'fonts' => array( 'bullet' => '✿' ),
+	'fonts' => array( 'bullet' => '✿' ), // fontovi su u assets/fonts
 	'contact' => array(
 		'phone'         => '+381635550147',
 		'phone_display' => '+381 63 555 0147',

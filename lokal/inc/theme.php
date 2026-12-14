@@ -11,7 +11,14 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( mp_cfg( 'fonts.url' ) ) wp_enqueue_style( 'mp-fonts', mp_cfg( 'fonts.url' ), array(), null );
+	// Lokalni fontovi (fonts.local, fajl u child ili roditeljskoj temi) imaju prednost nad Google adresom:
+	// ne šalju podatke Google-u i traka za kolačiće ih ne blokira.
+	$local = mp_cfg( 'fonts.local' );
+	if ( $local && is_readable( mp_locate( $local ) ) ) {
+		wp_enqueue_style( 'mp-fonts', mp_locate_uri( $local ), array(), MP_VER );
+	} elseif ( mp_cfg( 'fonts.url' ) ) {
+		wp_enqueue_style( 'mp-fonts', mp_cfg( 'fonts.url' ), array(), null );
+	}
 	$deps = class_exists( 'WooCommerce' ) ? array( 'woocommerce-general' ) : array();
 	wp_enqueue_style( 'mp-style', get_template_directory_uri() . '/style.css', $deps, MP_VER );
 	wp_add_inline_style( 'mp-style', mp_css_vars() );

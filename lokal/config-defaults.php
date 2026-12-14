@@ -24,6 +24,8 @@ return array(
 		'hero_mark'  => '#f0b8a8',                     // znak ispred činjenica u hero-u
 	),
 	'fonts'  => array(
+		// Preporučeno: lokalni fontovi (deploy/tools/fetch_fonts.py → <tema>/assets/fonts). Ako fajl postoji, url se ne koristi.
+		'local'       => 'assets/fonts/fonts.css',
 		'url'         => 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;800&display=swap',
 		'head'        => '"Cormorant Garamond",Georgia,serif',
 		'body'        => 'Manrope,system-ui,sans-serif',

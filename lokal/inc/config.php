@@ -44,3 +44,8 @@ function mp_locate( $rel ) {
 	$c = get_stylesheet_directory() . '/' . $rel;
 	return is_readable( $c ) ? $c : get_template_directory() . '/' . $rel;
 }
+
+/** Adresa fajla: prvo child tema, pa roditeljska. */
+function mp_locate_uri( $rel ) {
+	return is_readable( get_stylesheet_directory() . '/' . $rel ) ? get_stylesheet_directory_uri() . '/' . $rel : get_template_directory_uri() . '/' . $rel;
+}
