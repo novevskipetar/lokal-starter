@@ -114,9 +114,17 @@ function mp_c2l( $s ) {
 	}
 	return strtr( $s, $m );
 }
-// Ne dira HTML oznake, entitete, mejlove ni linkove.
+// Ne dira HTML oznake, entitete, mejlove ni linkove. Strane reči (sa q, w, x, y) i reči iz
+// site-config.php 'keep_latin' (marke, modeli, oznake) ostaju latinicom i na ćirilici.
 function mp_protected( $s, $map ) {
-	$p = preg_split( '/(<[^>]*>|\[[^\]]*\]|&[#a-zA-Z0-9]+;|[\w.+-]+@[\w-]+\.[\w.-]+|https?:\/\/\S+|www\.\S+|%[0-9]?\$?[sd])/u', (string) $s, -1, PREG_SPLIT_DELIM_CAPTURE );
+	static $re = null;
+	if ( null === $re ) {
+		$words = array_map( function ( $w ) { return preg_quote( $w, '/' ); }, (array) mp_cfg( 'keep_latin', array() ) );
+		usort( $words, function ( $a, $b ) { return strlen( $b ) - strlen( $a ); } );
+		$re = '/(<[^>]*>|\[[^\]]*\]|&[#a-zA-Z0-9]+;|[\w.+-]+@[\w-]+\.[\w.-]+|https?:\/\/\S+|www\.\S+|%[0-9]?\$?[sd]|\b\w*[qwxyQWXY]\w*\b'
+			. ( $words ? '|(?<!\w)(?:' . implode( '|', $words ) . ')(?!\w)' : '' ) . ')/u';
+	}
+	$p = preg_split( $re, (string) $s, -1, PREG_SPLIT_DELIM_CAPTURE );
 	foreach ( $p as $i => &$x ) if ( 0 === $i % 2 ) $x = strtr( $x, $map );
 	return implode( '', $p );
 }

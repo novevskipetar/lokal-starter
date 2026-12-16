@@ -21,7 +21,7 @@ function mp_forms_sr() {
 		'This form could not be submitted. Please refresh the page and try again.' => 'Poruka nije poslata. Osveži stranicu i pokušaj ponovo.',
 		'Please verify that you are not a robot.' => 'Potvrdi da nisi robot.',
 		'Security verification failed. Please refresh the page and try again.' => 'Provera nije uspela. Osveži stranicu i pokušaj ponovo.',
-		'Select an option' => 'Izaberi',
+		'Select an option' => 'vi' === mp_cfg( 'address' ) ? 'Izaberite' : 'Izaberi',
 	);
 }
 

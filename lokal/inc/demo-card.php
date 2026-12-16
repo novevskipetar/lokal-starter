@@ -95,7 +95,7 @@ function mp_demo_card_init() {
 			$num   = self::num();
 			if ( self::DECLINE === $num ) {
 				$order->update_status( 'failed', 'DEMO: test kartica odbijena (…0002).' );
-				wc_add_notice( mp_dc( 'Banka je odbila karticu. Pokušaj drugom karticom ili izaberi plaćanje pouzećem.', 'The bank declined the card. Try another card or choose cash on delivery.' ), 'error' );
+				wc_add_notice( mp_dc( 'vi' === mp_cfg( 'address' ) ? 'Banka je odbila karticu. Pokušajte drugom karticom ili izaberite plaćanje pouzećem.' : 'Banka je odbila karticu. Pokušaj drugom karticom ili izaberi plaćanje pouzećem.', 'The bank declined the card. Try another card or choose cash on delivery.' ), 'error' );
 				return array( 'result' => 'failure' );
 			}
 			$order->update_meta_data( '_mp_demo_card_last4', substr( $num, -4 ) );

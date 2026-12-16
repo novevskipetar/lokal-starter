@@ -1,0 +1,231 @@
+/*
+Theme Name: Auto Komerc
+Template: lokal
+Description: Sajt za Auto Komerc. Child tema starter kita Lokal: tamni, moderan izgled (grafit + limeta).
+Version: 1.0.0
+Text Domain: auto-komerc
+*/
+/* Boje i fontovi su u site-config.php. Sajt je uvek taman. */
+:root,:root[data-theme=light]{color-scheme:dark;--r:14px;--r-lg:22px;--glow:color-mix(in srgb,var(--accent) 16%,transparent)}
+body{font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(36px,5.2vw,72px)}h2{font-size:clamp(28px,3.3vw,46px)}h3{font-size:19px;line-height:1.25}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:var(--accent);color:var(--bg)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--font-body);letter-spacing:.18em}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:ak-pulse 2s infinite}
+@keyframes ak-pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.btn{border-radius:12px;font-weight:800;gap:10px;transition:transform .2s,filter .2s,background .2s}
+.btn:hover{filter:none;transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
+.btn.ghost{border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.acts.center{justify-content:center;margin-top:40px}
+.shop-head{align-items:end}.shop-head .kicker{margin-bottom:6px}.shop-head h2{margin:0}.shop-head>p{max-width:46ch;margin:0}
+
+/* Meni */
+.topnav{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px) saturate(1.4);gap:8px 28px;padding-block:12px}
+.logo{font:800 19px var(--font-head);letter-spacing:-.02em;text-transform:uppercase}
+.logo svg{color:var(--accent)}
+.links{gap:4px;font-size:14px}
+.links a{padding:9px 14px;border-radius:10px;color:var(--muted);transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.links a[aria-current]{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.lang{border-color:var(--line)}
+.lang a{min-width:40px;min-height:32px;font-size:13px;color:var(--muted)}
+.lang a[aria-current]{background:var(--soft);color:var(--ink)}
+.cartbtn{color:var(--onbtn);border-radius:12px}.cartbtn b{background:var(--bg);color:var(--accent)}
+.burger{display:none;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:46px;height:44px;place-items:center;cursor:pointer}
+
+/* Hero */
+.ak-hero{min-height:min(92svh,860px);align-items:flex-end;overflow:hidden}
+/* Dnevni hero: svetla fotografija (more, nebo), tamni tekst, dole prelaz u tamnu stranicu */
+.ak-hero{--day-ink:#0b1420;--day-muted:#34414f;background:#cfe3f3}
+.ak-hero .scene.photo img{object-position:70% 60%;animation:ak-zoom 18s ease-out both}
+@keyframes ak-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.ak-hero .scene.photo::after{background:linear-gradient(180deg,transparent 72%,color-mix(in srgb,var(--bg) 70%,transparent) 88%,var(--bg) 100%),linear-gradient(90deg,rgba(244,249,253,.9) 0%,rgba(244,249,253,.7) 34%,rgba(244,249,253,.15) 58%,transparent 72%)}
+.ak-hero .hero-copy{max-width:860px;padding-bottom:190px;color:var(--day-ink);align-self:center}
+.ak-hero h1{max-width:14ch;color:var(--day-ink)}
+.ak-hero .kicker{color:#3d5a00}.ak-hero .kicker .dot{background:#5d8a00}
+.ak-hero .hero-copy>p:not(.kicker){font-size:18px;max-width:50ch;color:var(--day-muted);font-weight:500}
+.ak-hero .btn{background:var(--accent);border-color:var(--accent);color:var(--bg);box-shadow:0 8px 24px rgba(11,20,32,.15)}
+.ak-hero .btn.ghost{background:rgba(255,255,255,.55);color:var(--day-ink);border-color:rgba(11,20,32,.25);backdrop-filter:blur(6px);box-shadow:none}
+.ak-hero .btn.ghost:hover{color:var(--day-ink);border-color:var(--day-ink);background:#fff}
+.ak-hero .stats div{border-left-color:var(--day-ink)}
+.ak-hero .stats dt{color:var(--day-ink)}.ak-hero .stats dd{color:var(--day-muted)}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px;margin:44px 0 0}
+.stats div{border-left:2px solid var(--accent);padding-left:14px}
+.stats dt{font:800 clamp(24px,2.6vw,34px) var(--font-head);letter-spacing:-.03em;line-height:1}
+.stats dd{margin:6px 0 0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+
+/* Tri velika dugmeta */
+.quick{position:relative;z-index:2;margin-top:-96px;padding-inline:max(5vw,16px)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:2px 16px;align-items:center;padding:24px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .25s,transform .25s,background .25s}
+.q-ic{grid-row:1/3;width:52px;height:52px;padding:13px;border-radius:14px;background:var(--soft);color:var(--accent);transition:background .25s,color .25s}
+.q b{font:700 20px var(--font-head);letter-spacing:-.02em}
+.q small{grid-column:2;color:var(--muted);font-size:14px}
+.q-go{grid-row:1/3;grid-column:3;width:22px;height:22px;color:var(--muted);transition:transform .25s,color .25s}
+.q-n{position:absolute;top:14px;right:18px;font:700 11px var(--font-head);color:var(--muted);opacity:.6}
+.q:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--card)}
+.q:hover .q-ic{background:var(--accent);color:var(--bg)}
+.q:hover .q-go{transform:translateX(4px) rotate(-45deg);color:var(--accent)}
+
+/* Traka */
+.ticker{margin-top:clamp(48px,6vw,80px);background:var(--accent);color:var(--bg);overflow:hidden;transform:rotate(-1.2deg) scale(1.02);border-block:1px solid #000}
+.ticker ul{display:flex;width:max-content;margin:0;padding:14px 0;list-style:none;animation:ak-marquee 32s linear infinite}
+.ticker li{font:800 clamp(16px,1.8vw,22px) var(--font-head);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+.ticker li::after{content:"✦";font-size:.7em}
+@keyframes ak-marquee{to{transform:translateX(-50%)}}
+
+/* Kartice: vozila i delovi */
+.grid{gap:20px}
+.card{border-radius:var(--r-lg);padding:10px 10px 18px;transition:border-color .25s,transform .25s;background:var(--card)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-4px)}
+.card .pic{height:auto;aspect-ratio:4/3;border-radius:var(--r);background:var(--soft)}
+.card.car .pic{aspect-ratio:16/10}
+.card h3,.woocommerce ul.products li.card h3{font:700 18px/1.25 var(--font-head);letter-spacing:-.015em;margin:16px 8px 4px}
+.card p{font-size:14px;margin:6px 8px 14px}
+.card .row{margin:0 8px}
+.card .price,.woocommerce ul.products li.card .price{font:800 22px var(--font-head);letter-spacing:-.03em;color:var(--ink)}
+.card .btn{min-height:42px;padding:0 16px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 8px 18px;padding:0;flex:1;align-content:flex-start}
+.chips li{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.card .pic .ph{color:var(--accent)}
+
+/* Grupe delova */
+.occ{background:var(--bg)}
+.occ-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.occ-card{aspect-ratio:auto;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card)}
+.occ-card:first-child{grid-row:span 2}
+.occ-card img{filter:saturate(.85) brightness(.85)}
+.occ-card:hover img{filter:none}
+.occ-card span{padding:50px 18px 16px;background:linear-gradient(transparent,rgba(var(--hero-shade),.92))}
+.occ-card b{font:700 20px var(--font-head);letter-spacing:-.02em}
+.occ-card:first-child b{font-size:28px}
+.occ-card small{color:var(--accent);margin-top:4px}
+
+/* Usluge i vrednosti */
+.serv{background:linear-gradient(180deg,var(--bg),var(--soft))}
+.sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.sv{position:relative;padding:28px 24px 24px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.sv:hover{border-color:var(--accent);transform:translateY(-4px)}
+.sv-ic{width:48px;height:48px;padding:12px;border-radius:14px;background:var(--glow);color:var(--accent);margin-bottom:20px}
+.sv h3{margin-bottom:8px}.sv p{color:var(--muted);font-size:15px;margin:0;flex:1}
+.sv-price{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.sv-price b{color:var(--accent);font:800 16px var(--font-head);letter-spacing:-.02em;text-transform:none}
+.values{margin-top:28px}
+
+/* O nama */
+.story{background:var(--dark);border-block:1px solid var(--line)}
+.story .photo-frame,.story .photo-frame img{border-radius:var(--r-lg);aspect-ratio:4/3;max-height:none;box-shadow:none}
+.story .photo-frame{position:relative;outline:1px solid var(--line);outline-offset:10px}
+.story p:not(.kicker){color:var(--muted);font-size:17px}
+
+/* Koraci */
+.step .num{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--bg);font:800 24px var(--font-head)}
+.steps{gap:16px}.step{padding:28px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card)}
+
+/* Stranice: naslovni deo */
+.page-hero{position:relative;overflow:hidden;padding:clamp(64px,9vw,130px) max(5vw,16px) clamp(48px,6vw,80px);border-bottom:1px solid var(--line);
+background:radial-gradient(700px 360px at 85% 0%,var(--glow),transparent 70%),
+linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px,var(--bg)}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--bg));pointer-events:none}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero h1{max-width:18ch}.page-hero p:not(.kicker){font-size:18px;color:var(--muted);max-width:56ch}
+
+/* Istorijat */
+.timeline{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:t}
+.timeline li{position:relative;padding:26px 0 0;border-top:2px solid var(--line)}
+.timeline li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.timeline b{font:800 30px var(--font-head);letter-spacing:-.03em;color:var(--accent)}
+.timeline p{color:var(--muted);margin-top:8px}
+
+/* Kontakt */
+.order{background:var(--soft);border-top:1px solid var(--line)}
+.order .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.order p:not(.kicker){color:var(--muted)}
+.c-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.c-list li{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.c-list svg{width:44px;height:44px;padding:11px;border-radius:12px;background:var(--glow);color:var(--accent);flex:none}
+.c-list small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.c-list a,.c-list span{font-weight:700;text-decoration:none;font-size:16px}.c-list a:hover{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,36px)}
+.mp-form{margin-top:0;scroll-margin-top:90px}
+.mp-form h3{font-size:24px}
+.enq-car{display:flex;gap:14px;align-items:center;padding:12px;border-radius:var(--r);background:var(--soft);border:1px solid var(--accent);margin:8px 0 14px}
+.enq-car img{width:72px;height:56px;object-fit:cover;border-radius:10px}
+.enq-car b{display:block;font:700 15px var(--font-head)}.enq-car .price,.enq-car span{color:var(--accent);font-weight:800}
+
+/* Podnožje */
+.ak-foot{display:block;padding:clamp(48px,6vw,80px) max(5vw,16px) 28px;background:var(--dark);border-top:1px solid var(--line)}
+.foot-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:32px}
+.foot-brand p{color:var(--muted);margin-top:16px;max-width:34ch}
+.ak-foot h2{font:700 12px var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.ak-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ak-foot a{text-decoration:none}.ak-foot a:hover{color:var(--accent)}
+.foot-contact li{display:flex;gap:10px;align-items:flex-start}
+.foot-contact svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
+.foot-bottom{max-width:1240px;margin:48px auto 0;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--muted);font-size:13px}
+.toast{background:var(--accent);color:var(--bg)}
+
+/* Prodavnica: grupe delova, vozilo */
+.wc-main{padding-top:clamp(36px,5vw,64px)}
+.woocommerce-products-header__title{font-size:clamp(34px,4.4vw,60px)}
+.subcats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 32px}
+.subcats a{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;font-size:14px;transition:border-color .2s,color .2s}
+.subcats a:hover{border-color:var(--accent);color:var(--accent)}
+.subcats a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.woocommerce ul.products li.card{padding:10px 10px 18px}
+.woocommerce ul.products li.card.car h3{margin-bottom:4px}
+.car-specs{margin:8px 0 24px}
+.car-specs h2{font-size:18px;margin-bottom:12px}
+.car-specs dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.car-specs dl div{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.car-specs dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.car-specs dd{margin:2px 0 0;font-weight:800}
+.car-specs .note{color:var(--muted);font-size:14px}
+.woocommerce div.product .product_title{font-size:clamp(30px,3.4vw,48px)}
+.woocommerce div.product p.price,.woocommerce div.product span.price{font:800 32px var(--font-head);letter-spacing:-.03em;color:var(--accent)}
+.woocommerce div.product div.images img{border-radius:var(--r-lg)}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{border-radius:10px 10px 0 0}
+.woocommerce div.product .woocommerce-tabs ul.tabs li a{color:var(--ink)}
+.woocommerce div.product .woocommerce-tabs ul.tabs::before,.woocommerce div.product .woocommerce-tabs ul.tabs li::before,.woocommerce div.product .woocommerce-tabs ul.tabs li::after{border-color:var(--line);box-shadow:none}
+.woocommerce .product_meta{color:var(--muted);font-size:14px}.woocommerce .product_meta a{color:var(--ink)}
+.woocommerce .quantity .qty{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.woocommerce a.button,.woocommerce button.button,.woocommerce button.button.alt,.woocommerce a.button.alt{border-radius:12px}
+.woocommerce table.shop_table{background:var(--card)}
+.woocommerce nav.woocommerce-pagination ul,.woocommerce nav.woocommerce-pagination ul li{border-color:var(--line)}
+.woocommerce nav.woocommerce-pagination ul li a:focus,.woocommerce nav.woocommerce-pagination ul li a:hover,.woocommerce nav.woocommerce-pagination ul li span.current{background:var(--accent);color:var(--bg)}
+
+/* Telefoni i tableti */
+@media(max-width:1100px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}}
+/* Traka za kolačiće (SureCookie) u bojama sajta */
+#surecookie-public-root .surecookie-banner{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--r-lg)!important;box-shadow:0 20px 60px rgba(0,0,0,.5)!important;font-family:var(--font-body)!important}
+#surecookie-public-root .surecookie-banner *{font-family:var(--font-body)!important}
+#surecookie-public-root .surecookie-banner :is(p,span,div,h2,h3,label){color:var(--ink)!important}
+#surecookie-public-root button{border-radius:10px!important;font-weight:800!important;background:transparent!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+#surecookie-public-root button:first-of-type{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
+#surecookie-public-root a{color:var(--muted)!important}
+@media(max-width:1180px){
+.burger{display:grid;order:3}.lang{order:2;margin-left:auto}.cartbtn{order:4}.logo{margin-right:0}
+.links{display:none;order:5;flex-basis:100%;flex-direction:column;gap:2px;padding:8px 0 4px}
+.links.open{display:flex}.links a{padding:13px 14px;font-size:16px;color:var(--ink)}}
+@media(max-width:980px){
+.quick-grid{grid-template-columns:minmax(0,1fr)}.quick{margin-top:-64px}
+.occ-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}.occ-card:first-child{grid-column:span 2;grid-row:span 1}
+.timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:760px){
+.ak-hero{min-height:720px;flex-direction:row;align-items:flex-start;background:#cfe3f3}
+.ak-hero .scene{position:absolute;height:auto;order:0}
+.ak-hero .scene.photo img{object-position:78% 100%}
+.ak-hero .scene.photo::after{display:block;background:linear-gradient(180deg,rgba(244,249,253,.92) 0%,rgba(244,249,253,.75) 50%,rgba(244,249,253,0) 68%,transparent 86%,var(--bg) 100%)}
+.ak-hero .hero-copy{color:var(--day-ink);padding-bottom:40px;align-self:flex-start}
+.ak-hero .stats{display:none}.ak-hero{min-height:660px}
+.stats{gap:14px 28px;margin-top:32px}
+.order .wrap{grid-template-columns:minmax(0,1fr)}
+.step{grid-template-columns:56px minmax(0,1fr)}}
+@media(max-width:560px){.sv-grid,.foot-grid{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr)}
+.logo span{font-size:16px}.lang a{min-width:34px}.q{padding:18px}.q b{font-size:18px}}
+@media(max-width:420px){.logo span{display:none}.topnav{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.ticker ul,.ak-hero .scene.photo img,.kicker .dot{animation:none}.card,.q,.sv,.btn{transition:none}.card:hover,.q:hover,.sv:hover,.btn:hover{transform:none}}

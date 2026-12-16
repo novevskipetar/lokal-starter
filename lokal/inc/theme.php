@@ -85,8 +85,9 @@ function mp_css_vars() {
 	return ':root{' . implode( ';', $out ) . '}';
 }
 
-/** Adresa za stavku menija: 'shop', 'cart', 'checkout' ili sidro '#id' na naslovnoj. */
+/** Adresa za stavku menija: 'shop', 'cart', 'checkout', sidro '#id' na naslovnoj ili putanja '/usluge/' (dobija prefiks jezika). */
 function mp_nav_url( $target ) {
 	if ( '#' === substr( $target, 0, 1 ) ) return home_url( '/' ) . $target;
+	if ( '/' === substr( $target, 0, 1 ) ) return home_url( $target );
 	return mp_url( $target );
 }

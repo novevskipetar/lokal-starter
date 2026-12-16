@@ -67,6 +67,17 @@ Popravka u `lokal/` važi za sve klijente odjednom: kopiraš novu `lokal/` fasci
 | `hide_paid_when_free` | uključeno | kad važi besplatna dostava, plaćena se ne prikazuje |
 | `local_mail_fix` | uključeno | Avast sertifikat za slanje mejla, radi samo na `.local` adresama |
 
+## Ostala podešavanja (site-config.php)
+
+| Ključ | Šta radi |
+|---|---|
+| `nav` | stavke menija: `'shop'`, `'cart'`, sidro `'#id'` ili putanja `'/usluge/'` (dobija prefiks jezika) |
+| `address` | `'ti'` (podrazumevano) ili `'vi'`: obraćanje u tekstovima engine-a (kolačići, forme, demo kartica) |
+| `keep_latin` | marke i modeli koji na ćirilici ostaju latinicom; reči sa q, w, x, y ostaju same od sebe |
+| `sitemap_pages` | slugovi običnih stranica za `sitemap.xml`; opis za Google je tekst `seo_<slug>_d` u `strings.php` |
+
+Obična stranica dobija svoj izgled fajlom `page-<slug>.php` u child temi (primer: `auto-komerc/page-usluge.php`).
+
 ## Pre predaje klijentu
 
 - [ ] `demo_card` i `demo_notice` su isključeni
