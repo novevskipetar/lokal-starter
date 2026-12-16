@@ -66,7 +66,7 @@ return array(
 		'steps'      => 'kako',
 		'contact'    => 'porudzbina',
 	),
-	// Meni: [ključ teksta, cilj]. Cilj je 'shop', 'cart', 'checkout' ili sidro '#id'.
+	// Meni: [ključ teksta, cilj]. Cilj je 'shop', 'cart', 'checkout', sidro '#id' ili putanja '/usluge/'.
 	'nav' => array(
 		array( 'nav_shop', 'shop' ),
 		array( 'nav_story', '#prica' ),
@@ -84,4 +84,7 @@ return array(
 	'en_map' => array(),
 	'credits' => '', // imena fotografa (Unsplash)
 	'robots_pages' => array( 'korpa', 'placanje', 'moj-nalog' ),
+	'address'       => 'ti', // obraćanje u tekstovima engine-a (kolačići, forme, kartica): 'ti' ili 'vi'
+	'keep_latin'    => array(), // reči koje na ćirilici ostaju latinicom (marke, modeli); reči sa q/w/x/y ostaju same od sebe
+	'sitemap_pages' => array(), // slugovi običnih stranica za sitemap.xml (npr. 'o-nama', 'usluge')
 );

@@ -37,7 +37,12 @@ function mp_seo() {
 			if ( $p->get_image_id() ) $d['img'] = (int) $p->get_image_id();
 		}
 	} elseif ( $woo && is_product_taxonomy() ) {
-		$d['desc'] = mp_t( 'seo_shop_d' );
+		$t         = get_queried_object();
+		$d['desc'] = ( $t && $t->description ) ? mp_seo_trim( $t->description ) : mp_t( 'seo_shop_d' );
+	} elseif ( is_page() ) {
+		// Obične stranice: opis iz teksta seo_<slug>_d u strings.php, ako postoji.
+		$k = 'seo_' . get_post_field( 'post_name', get_queried_object_id() ) . '_d';
+		if ( mp_t( $k ) !== $k ) $d['desc'] = mp_t( $k );
 	}
 	if ( is_search() || is_404() || ( $woo && ( is_cart() || is_checkout() || is_account_page() ) ) ) $d['index'] = false;
 	return $d;
@@ -183,6 +188,11 @@ function mp_sitemap_paths() {
 		foreach ( wc_get_products( array( 'status' => 'publish', 'limit' => -1, 'visibility' => 'catalog' ) ) as $p ) {
 			$items[] = array( wp_parse_url( get_permalink( $p->get_id() ), PHP_URL_PATH ), get_post_modified_time( 'c', true, $p->get_id() ) );
 		}
+	}
+	// Obične stranice iz site-config.php ('sitemap_pages': slugovi).
+	foreach ( (array) mp_cfg( 'sitemap_pages', array() ) as $slug ) {
+		$pg = get_page_by_path( $slug );
+		if ( $pg && 'publish' === $pg->post_status ) $items[] = array( wp_parse_url( get_permalink( $pg ), PHP_URL_PATH ), get_post_modified_time( 'c', true, $pg ) );
 	}
 	// Linkovi iz get_permalink() već imaju prefiks jezika ako nije latinica: skidamo ga.
 	$pre = mp_prefixes();

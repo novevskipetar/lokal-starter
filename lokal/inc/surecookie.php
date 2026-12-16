@@ -74,12 +74,25 @@ function mp_cookie_sr() {
 	);
 }
 
+/** Isti tekstovi sa obraćanjem "vi" (site-config.php: 'address' => 'vi'). */
+function mp_cookie_sr_vi() {
+	return array(
+		'We use cookies to improve your experience. You can change your choice at any time.' => 'Koristimo kolačiće da bi vam sajt bolje radio. Izbor možete da promenite kad god želite.',
+		'We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience.' => 'Koristimo kolačiće i slične tehnologije da bismo prilagodili sadržaj i poboljšali vaše iskustvo na sajtu.',
+		'This website uses cookies to enhance your browsing experience, personalize content, provide social media features, and analyze our traffic. You can review and manage your cookie settings at any time, or accept all cookies to proceed.' => 'Ovaj sajt koristi kolačiće da bi bolje radio i da bismo prilagodili sadržaj. Podešavanja kolačića možete da pregledate i promenite kad god želite, ili da prihvatite sve kolačiće i nastavite.',
+		'Sites that will receive your consent' => 'Sajtovi koji dobijaju vašu saglasnost',
+		'Enable features like saved preferences and personalized content.' => 'Pamte vaša podešavanja, na primer izabrani jezik.',
+		'Used to show you relevant ads based on your interests.' => 'Služe za prikazivanje oglasa prema vašim interesovanjima.',
+	);
+}
+
 /** Rečnik za izabrani jezik: null za engleski (ostaje original). */
 function mp_cookie_map() {
 	static $m = false;
 	if ( false !== $m ) return $m;
 	if ( ! mp_front() || 'en' === mp_lang() ) return $m = null;
 	$m = mp_cookie_sr();
+	if ( 'vi' === mp_cfg( 'address' ) ) $m = array_merge( $m, mp_cookie_sr_vi() );
 	if ( 'sr-cyrl' === mp_lang() ) $m = array_map( 'mp_l2c', $m );
 	return $m;
 }
