@@ -18,7 +18,9 @@ starter/
 │   └── style.css           ceo izgled; boje i fontovi su promenljive
 ├── _sablon-klijent/        šablon za novog klijenta
 ├── cvetna-dolina-lokal/    primer: Cvetna dolina napravljena na starteru
-└── novi-klijent.sh         pravi novog klijenta iz šablona
+├── auto-komerc/            primer: prodaja automobila i delova, više stranica, tamni izgled
+├── novi-klijent.ps1        pravi novog klijenta iz šablona (Windows PowerShell)
+└── novi-klijent.sh         isto, za Git Bash / Linux / Mac
 ```
 
 Svaki klijent je **child tema** sa samo nekoliko fajlova:
@@ -37,7 +39,11 @@ Popravka u `lokal/` važi za sve klijente odjednom: kopiraš novu `lokal/` fasci
 ## Novi klijent, korak po korak
 
 1. U Local-u napravi novi sajt i instaliraj WooCommerce, SureForms i SureCookie.
-2. Napravi child temu i kopiraj je na sajt:
+2. Napravi child temu i kopiraj je na sajt. Na Windows-u, u PowerShell-u iz foldera `starter`:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\novi-klijent.ps1 pekara-zrno "Pekara Zrno" "$HOME\Local Sites\pekara-zrno\app\public\wp-content\themes"
+   ```
+   U Git Bash-u, na Linux-u ili Mac-u:
    ```bash
    ./novi-klijent.sh pekara-zrno "Pekara Zrno" "$HOME/Local Sites/pekara-zrno/app/public/wp-content/themes"
    ```
